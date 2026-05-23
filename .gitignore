@@ -1,0 +1,13 @@
+# Build outputs and intermediate artifacts.
+artifacts/
+hf-upload/
+docs/model/
+
+# Optional local checkout used by python/wrapper.py.
+Music-Source-Separation-Training/
+
+# OS / IDE / Python caches.
+.DS_Store
+__pycache__/
+*.pyc
+*.log
