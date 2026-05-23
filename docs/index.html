@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>BS-Roformer-SW — browser stem separation</title>
+    <style>
+      body {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        margin: 1.5rem;
+        max-width: 980px;
+        line-height: 1.45;
+      }
+      h1 { font-size: 1.25rem; margin-bottom: 0.25rem; }
+      pre {
+        background: #111;
+        color: #cfd;
+        padding: 0.8rem;
+        border-radius: 6px;
+        white-space: pre-wrap;
+        font-size: 12px;
+        min-height: 14rem;
+        max-height: 30rem;
+        overflow-y: auto;
+      }
+      button { padding: 0.5rem 0.9rem; font: inherit; }
+      select { padding: 0.4rem; font: inherit; }
+      .row { margin: 0.5rem 0; }
+      .ok { color: #4f9; }
+      .err { color: #f66; }
+      input[type=file] { font: inherit; }
+
+      #progress {
+        margin: 0.6rem 0;
+        background: #222;
+        border-radius: 6px;
+        overflow: hidden;
+        position: relative;
+        height: 1.6rem;
+      }
+      #progress .bar {
+        position: absolute; inset: 0 auto 0 0;
+        width: 0;
+        background: #2a6;
+        transition: width 80ms linear;
+      }
+      #progress .label {
+        position: relative;
+        padding: 0 0.6rem;
+        line-height: 1.6rem;
+        font-size: 12px;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>BS-Roformer-SW (6-stem) — browser stem separation</h1>
+    <p>
+      Pick an audio file (mp3/wav/flac/m4a) and the model splits it into
+      bass / drums / other / vocals / guitar / piano. Runs on WebGPU at
+      ~2× realtime; falls back to WASM if WebGPU is unavailable.
+      The model is downloaded from Hugging Face on first use and cached in
+      OPFS for instant reload.
+    </p>
+
+    <div class="row">
+      <label>Model: <select id="modelChoice"></select></label>
+    </div>
+    <div class="row">
+      <input type="file" id="audioFile" accept="audio/*" />
+      <button id="runFull" disabled>Separate stems</button>
+    </div>
+    <div id="progress" hidden>
+      <div class="bar"></div>
+      <div class="label"></div>
+    </div>
+    <div class="row" id="downloads"></div>
+
+    <pre id="log"></pre>
+
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.24.0-dev.20251116-b39e144322/dist/ort.all.min.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
