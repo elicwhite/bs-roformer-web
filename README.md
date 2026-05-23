@@ -4,7 +4,7 @@ Run the [BS-Roformer-SW 6-stem source-separation model][model] entirely in the
 browser via [ONNX Runtime Web][ort] with WebGPU. Drop an audio file in, get
 six separated stems (bass / drums / other / vocals / guitar / piano) out.
 
-End-to-end on an M-series Mac (Yellowcard, 159 s of audio): **~63 s wall time
+End-to-end on an M-series Mac (159 s of audio): **~63 s wall time
 = 2.5× realtime**. Drum-stem correlation 0.992 vs the original PyTorch
 pipeline, SI-SDR 18.35 dB.
 
